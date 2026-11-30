@@ -419,12 +419,13 @@ void main(){
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     if (U) gl.viewport(0, 0, W, H);
   }
-  addEventListener('resize', resize);
+  addEventListener('resize', () => { pendingScale = true; if (!U) resize(); });
   resize();
 
   let heroVisible = true;
   new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe(cv);
 
+  let pendingScale = false;
   let beat = 0, level = 0, smx = 0, smy = 0, frames = 0, acc = 0, slowN = 0, lastT = performance.now();
   const t0 = performance.now();
   function frame(now) {
@@ -451,6 +452,7 @@ void main(){
     if (!U || !heroVisible) return;
     if (fine && !reduce) { smx += ((mx / innerWidth - 0.5) - smx) * 0.05; smy += ((my / innerHeight - 0.5) - smy) * 0.05; }
     const wide = W / H > 1.1;
+    if (pendingScale) { pendingScale = false; resize(); }
     gl.uniform2f(U.uRes, W, H);
     gl.uniform1f(U.uT, reduce ? 12 : (now - t0) / 1000);
     gl.uniform2f(U.uM, smx, smy);
@@ -463,17 +465,18 @@ void main(){
     // adaptive resolution: keep it smooth on weak GPUs
     // (frames over 100 ms are a hidden tab or a hiccup, not a slow GPU — ignore them)
     frames++;
-    if (dt < 100) { acc += dt; slowN++; }
+    if (dt < 100 && now - t0 > 2000) { acc += dt; slowN++; }
     if (slowN >= 40) {
       const avg = acc / slowN; acc = 0; slowN = 0;
-      if (avg > 24 && scale > 0.35) { scale = Math.max(0.35, scale - 0.12); resize(); }
-      else if (avg < 13 && scale < Math.min(devicePixelRatio || 1, 1.5)) { scale = Math.min(Math.min(devicePixelRatio || 1, 1.5), scale + 0.08); resize(); }
+      if (avg > 24 && scale > 0.35) { scale = Math.max(0.35, scale - 0.12); pendingScale = true; }
+      else if (avg < 13 && scale < Math.min(devicePixelRatio || 1, 1.5)) { scale = Math.min(Math.min(devicePixelRatio || 1, 1.5), scale + 0.08); pendingScale = true; }
     }
   }
   requestAnimationFrame(frame);
 
   /* go */
   applyLang();
+  document.documentElement.classList.remove('i18n-wait');
   show(0);
   resolveDownload();
   loadReleases();
