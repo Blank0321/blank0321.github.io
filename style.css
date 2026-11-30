@@ -370,3 +370,25 @@ details p { margin: 0; padding: 0 24px 22px; color: var(--dim); }
 .viz.recapv b { font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
 .viz.recapv em { font-style: normal; font-size: 13px; opacity: .75; }
 @media (max-width: 760px) { .c-look, .c-spot, .c-fb, .c-recap { grid-column: auto; } }
+
+/* ---- 0.7.7: статистика, WhisperX, погода ---- */
+.viz.statv { flex-direction: column; gap: 8px; padding: 30px 26px 14px; align-items: stretch; justify-content: flex-end; }
+.viz.statv .bars { position: relative; left: auto; right: auto; bottom: auto; padding: 0; opacity: 1; z-index: 0; height: 100px; flex: none; display: flex; align-items: flex-end; gap: 6px; }
+.viz.statv .bars i { position: relative; flex: 1; height: var(--h) !important; border-radius: 6px 6px 3px 3px; background: rgba(182,156,255,.45); transform-origin: bottom; }
+.viz.statv .bars i.hot { background: #b69cff; box-shadow: 0 0 22px -4px rgba(182,156,255,.8); }
+.viz.statv .bars i em { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); font-style: normal; font-size: 11px; white-space: nowrap; padding: 4px 8px; border-radius: 8px; background: #232327; color: #fff; }
+.viz.statv .lbls { display: flex; gap: 6px; }
+.viz.statv .lbls b { flex: 1; text-align: center; font-size: 10.5px; font-weight: 500; color: var(--dim); }
+.c-stats.in .bars i { animation: grow .8s var(--ease) both; }
+@keyframes grow { from { transform: scaleY(0) } }
+.viz.wxv { flex-direction: column; gap: 16px; }
+.viz.wxv .wave { display: flex; align-items: center; gap: 4px; height: 46px; }
+.viz.wxv .wave i { width: 5px; border-radius: 3px; background: rgba(255,255,255,.22); height: 30%; animation: wv 1.4s ease-in-out infinite; }
+.viz.wxv .wave i:nth-child(3n) { animation-delay: -.4s; } .viz.wxv .wave i:nth-child(4n+1) { animation-delay: -.8s; } .viz.wxv .wave i:nth-child(5n+2) { animation-delay: -1.1s; }
+@keyframes wv { 50% { height: 100%; background: rgba(182,156,255,.8); } }
+.viz.wxv .words { display: flex; gap: 8px; font-size: 19px; }
+.viz.wxv .words b { font-weight: 700; color: rgba(255,255,255,.28); }
+.viz.wxv .words b.on { color: #fff; }
+.viz.wtv .wt { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 22px; border-radius: 22px; background: #151517; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+.viz.wtv .wt small { font-size: 13px; color: var(--dim); }
+.viz.wtv .wt b { font-size: 19px; font-weight: 700; }
