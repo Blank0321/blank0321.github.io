@@ -396,3 +396,8 @@ details p { margin: 0; padding: 0 24px 22px; color: var(--dim); }
 /* без серой системной полосы прокрутки справа (листается как обычно) */
 html, body { scrollbar-width: none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* ---- Android ---- */
+.dl-apk span { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
+.dl-apk small { font-size: 11.5px; opacity: .7; font-weight: 500; }
+.final .dl-apk { margin-top: 12px; }
